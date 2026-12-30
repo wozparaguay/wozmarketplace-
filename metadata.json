@@ -1,0 +1,6 @@
+{
+  "name": "Multi-Vendor Marketplace",
+  "description": "Plataforma e-commerce multi-vendedor con panel de administración, gestión de envíos, estadísticas y soporte multilingüe.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
