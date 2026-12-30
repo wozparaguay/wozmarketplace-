@@ -17,6 +17,7 @@ import {
 import { AuctionCountdown } from '@/app/components/auctions/AuctionCountdown';
 import { WozPaymentModal } from '@/app/components/auctions/WozPaymentModal';
 import type { Auction } from '@/shared/auctionsTypes';
+import { publicAsset } from '@/app/utils/publicAsset';
 
 export const ProfileAuctionsPanel = () => {
   const { auctions, userSummary, payAuctionAward } = useAuctions();
@@ -98,7 +99,7 @@ export const ProfileAuctionsPanel = () => {
               >
                 <div className="flex items-center gap-3.5 min-w-0">
                   <img
-                    src={auction.images[0] || '/assets/products/woz-001-1.jpg'}
+                    src={publicAsset(auction.images[0] || '/assets/products/woz-001-1.jpg')}
                     alt={auction.title}
                     className="w-12 h-12 object-contain rounded-lg bg-white p-1 shrink-0"
                   />
@@ -194,7 +195,7 @@ export const ProfileAuctionsPanel = () => {
                     className="py-3.5 hover:bg-gray-50/70 transition-colors flex items-center gap-4"
                   >
                     <img
-                      src={auction.images[0] || '/assets/products/woz-001-1.jpg'}
+                      src={publicAsset(auction.images[0] || '/assets/products/woz-001-1.jpg')}
                       alt={auction.title}
                       className="w-14 h-14 object-contain rounded-lg bg-[#FAFAFB] p-1.5 shrink-0"
                     />
@@ -233,7 +234,7 @@ export const ProfileAuctionsPanel = () => {
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
                       <img
-                        src={auction.images[0] || '/assets/products/woz-001-1.jpg'}
+                        src={publicAsset(auction.images[0] || '/assets/products/woz-001-1.jpg')}
                         alt={auction.title}
                         className="w-12 h-12 object-contain rounded-lg bg-[#FAFAFB] p-1 shrink-0"
                       />

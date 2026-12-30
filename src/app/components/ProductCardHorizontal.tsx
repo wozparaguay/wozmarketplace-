@@ -1,4 +1,5 @@
 import { Product } from '@/app/context/CartContext';
+import { publicAsset } from '@/app/utils/publicAsset';
 import { useCountry } from '@/app/context/CountryContext';
 import { useStores } from '@/app/context/StoresContext';
 import { Star } from 'lucide-react';
@@ -22,7 +23,7 @@ const ProductCardHorizontal = ({ product }: Props) => {
       className="w-full text-left bg-white rounded-xl shadow-sm hover:shadow-md transition flex gap-3 p-3"
     >
       <div className="w-[84px] sm:w-[96px] aspect-[3/4] flex-shrink-0 overflow-hidden rounded-lg bg-gray-50 border border-gray-100 relative">
-        <img src={product.image} alt={product.name} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
+        <img src={publicAsset(product.image)} alt={product.name} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
         {product.discount && product.discount > 0 && (
             <span className="absolute top-0 left-0 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-br-lg z-10">
                 -{product.discount}%

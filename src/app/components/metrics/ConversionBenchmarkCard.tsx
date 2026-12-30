@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'motion/react';
 import { Globe, MessageSquare } from 'lucide-react';
 import { VerifiedBadge } from '@/app/components/VerifiedBadge';
+import { publicAsset } from '@/app/utils/publicAsset';
 
 type ConversionView = 'trajectory' | 'benchmark';
 
@@ -87,7 +88,7 @@ function WozHeaderLogo({ size = 'md' }: { size?: 'sm' | 'md' }) {
 function AmazonRealLogo({ size = 'md' }: { size?: 'sm' | 'md' }) {
   return (
     <img
-      src="/assets/logos/amazon.svg"
+      src={publicAsset('/assets/logos/amazon.svg')}
       alt="Amazon"
       className={
         size === 'sm'

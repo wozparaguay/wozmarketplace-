@@ -24,6 +24,7 @@ import { Product, ProductVideo } from '@/app/context/CartContext';
 import { useCountry } from '@/app/context/CountryContext';
 import { VerifiedBadge } from '@/app/components/VerifiedBadge';
 import { toast } from 'sonner';
+import { publicAsset } from '@/app/utils/publicAsset';
 
 interface ProductVideosSectionProps {
   product: Product;
@@ -929,7 +930,7 @@ const ProductVideosSection = ({
                     >
                       <div className="w-16 h-16 rounded-lg overflow-hidden bg-gray-50 border border-gray-100 shrink-0 self-center">
                         <img
-                          src={item.image}
+                          src={publicAsset(item.image)}
                           alt={item.name}
                           referrerPolicy="no-referrer"
                           className="w-full h-full object-cover"

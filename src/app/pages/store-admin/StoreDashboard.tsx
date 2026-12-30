@@ -3,6 +3,7 @@ import { useAuth } from '@/app/context/AuthContext';
 import { useStores, PRODUCT_LIMIT_PER_STORE } from '@/app/context/StoresContext';
 import { useProducts } from '@/app/context/ProductContext';
 import { Button } from '@/app/components/ui/button';
+import { publicAsset } from '@/app/utils/publicAsset';
 
 const StoreDashboard = () => {
   const { user, isStoreAdmin } = useAuth();
@@ -41,7 +42,7 @@ const StoreDashboard = () => {
         <ul className="divide-y">
           {products.map(p => (
             <li key={p.id} className="py-3 flex items-center gap-3">
-              <img src={p.image} alt={p.name} className="w-12 h-12 rounded object-cover" />
+              <img src={publicAsset(p.image)} alt={p.name} className="w-12 h-12 rounded object-cover" />
               <div className="flex-1 min-w-0">
                 <p className="truncate">{p.name}</p>
                 <p className="text-xs text-gray-500">Stock: {p.stock}</p>

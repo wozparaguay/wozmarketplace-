@@ -19,6 +19,7 @@ import {
   ArrowLeft
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { publicAsset } from '@/app/utils/publicAsset';
 
 const ProductsManager = () => {
   const { isAdmin } = useAuth();
@@ -163,7 +164,7 @@ const ProductsManager = () => {
                     <tr key={product.id} className="border-b hover:bg-gray-50">
                       <td className="py-3 px-4">
                         <img
-                          src={product.image}
+                          src={publicAsset(product.image)}
                           alt={product.name}
                           className="w-16 h-16 object-cover rounded"
                         />
@@ -219,7 +220,7 @@ const ProductsManager = () => {
                 >
                   {/* Product Image */}
                   <img
-                    src={product.image}
+                    src={publicAsset(product.image)}
                     alt={product.name}
                     className="w-20 h-20 object-cover rounded flex-shrink-0"
                   />

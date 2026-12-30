@@ -27,6 +27,7 @@ import { WozPaymentModal } from '@/app/components/auctions/WozPaymentModal';
 import { LiveBidRoomModal } from '@/app/components/auctions/LiveBidRoomModal';
 import { AuctionResultModal } from '@/app/components/auctions/AuctionResultModal';
 import { VerifiedBadge } from '@/app/components/VerifiedBadge';
+import { publicAsset } from '@/app/utils/publicAsset';
 
 const AuctionDetail = () => {
   const { id } = useParams<{ id: string }>();
@@ -125,7 +126,7 @@ const AuctionDetail = () => {
     );
   }
 
-  const images = auction.images.length > 0 ? auction.images : ['/assets/products/woz-001-1.jpg'];
+  const images = auction.images.length > 0 ? auction.images : [publicAsset('/assets/products/woz-001-1.jpg')];
   const activeImg = images[Math.min(selectedImageIdx, images.length - 1)];
   const bidCostUsd = config?.bidCostUsd ?? 0.25;
   const welcomeBonusCredits = config?.welcomeBonusCredits ?? 5;
@@ -349,7 +350,7 @@ const AuctionDetail = () => {
             {/* Studio Photo Stage (Clean off-white, zero nested border clutter) */}
             <div className="bg-[#FAFAFB] rounded-2xl flex items-center justify-center h-64 sm:h-96 lg:h-[460px] p-6 sm:p-10">
               <img
-                src={activeImg}
+                src={publicAsset(activeImg)}
                 alt={auction.title}
                 referrerPolicy="no-referrer"
                 className="max-h-full w-auto object-contain"
@@ -369,7 +370,7 @@ const AuctionDetail = () => {
                         : 'opacity-70 hover:opacity-100'
                     }`}
                   >
-                    <img src={img} alt="" className="w-full h-full object-contain" />
+                    <img src={publicAsset(img)} alt="" className="w-full h-full object-contain" />
                   </button>
                 ))}
               </div>

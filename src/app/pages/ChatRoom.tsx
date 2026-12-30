@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router';
 import { ArrowLeft, Send, CheckCircle2, ShieldAlert, Lock, X, ShoppingCart, MessageCircle, IdCard } from 'lucide-react';
 import { VerifiedBadge } from '@/app/components/VerifiedBadge';
+import { publicAsset } from '@/app/utils/publicAsset';
 
 const formatPrice = (price: number) => {
   return new Intl.NumberFormat('es-PY', {
@@ -174,7 +175,7 @@ const ChatRoom = () => {
                 
                 {m.product && (
                   <div className="mt-3 mb-1 p-2.5 bg-white/10 rounded-xl flex items-center gap-3 border border-white/20">
-                    <img src={m.product.image} alt={m.product.name} className="w-12 h-12 object-cover rounded-lg bg-white" />
+                    <img src={publicAsset(m.product.image)} alt={m.product.name} className="w-12 h-12 object-cover rounded-lg bg-white" />
                     <div className="flex-1 min-w-0">
                       <p className="text-[13px] font-medium text-white line-clamp-2 leading-tight mb-0.5">{m.product.name}</p>
                       <p className="text-[14px] font-bold text-white">{formatPrice(m.product.price)}</p>
@@ -200,7 +201,7 @@ const ChatRoom = () => {
       <div className="bg-white border-t border-gray-200 shrink-0 pb-safe">
         {initialProduct && (
           <div className="px-4 pt-3 pb-1 flex items-center gap-2.5">
-            <img src={initialProduct.image} alt={initialProduct.name} className="w-8 h-8 object-cover rounded-md border border-gray-200 shadow-sm" />
+            <img src={publicAsset(initialProduct.image)} alt={initialProduct.name} className="w-8 h-8 object-cover rounded-md border border-gray-200 shadow-sm" />
             <div className="flex-1 min-w-0 flex flex-col justify-center">
               <p className="text-[12px] font-semibold text-gray-700 truncate leading-tight">{initialProduct.name}</p>
               <p className="text-[12px] font-bold text-gray-900 leading-tight mt-0.5">{formatPrice(initialProduct.price)}</p>

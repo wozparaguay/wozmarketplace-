@@ -18,6 +18,7 @@ import {
 } from '@/app/context/AuctionsContext';
 import { AuctionCountdown } from '@/app/components/auctions/AuctionCountdown';
 import type { Auction } from '@/shared/auctionsTypes';
+import { publicAsset } from '@/app/utils/publicAsset';
 
 type AuctionTab = 'active' | 'scheduled' | 'finished';
 
@@ -317,7 +318,7 @@ const AuctionsHome = () => {
                     className="bg-[#FAFAFB] rounded-2xl p-6 flex items-center justify-center aspect-[4/3] overflow-hidden mb-3.5 transition-colors group-hover:bg-gray-100/80"
                   >
                     <img
-                      src={auction.images[0] || '/assets/products/woz-001-1.jpg'}
+                      src={publicAsset(auction.images[0] || '/assets/products/woz-001-1.jpg')}
                       alt={auction.title}
                       referrerPolicy="no-referrer"
                       className="max-h-full w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"

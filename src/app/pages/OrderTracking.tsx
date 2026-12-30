@@ -10,6 +10,7 @@ import { ArrowLeft, Package, Clock, Truck, CheckCircle, XCircle, ShoppingBag, Ba
 import { Button } from '@/app/components/ui/button';
 import { Input } from '@/app/components/ui/input';
 import { VerifiedBadge } from '@/app/components/VerifiedBadge';
+import { publicAsset } from '@/app/utils/publicAsset';
 
 export default function OrderTracking() {
   const { id } = useParams();
@@ -228,7 +229,7 @@ ${window.location.href}`);
         <div className="bg-white rounded-2xl p-5 border border-gray-100 flex items-center gap-4">
           <div className="w-16 h-16 rounded-xl bg-gray-50 flex-shrink-0 overflow-hidden border border-gray-100">
             {order.products && order.products[0]?.image ? (
-              <img src={order.products[0].image} alt={order.products[0].name} className="w-full h-full object-cover" />
+              <img src={publicAsset(order.products[0].image)} alt={order.products[0].name} className="w-full h-full object-cover" />
             ) : (
               <Package className="w-6 h-6 m-5 text-gray-300" />
             )}
