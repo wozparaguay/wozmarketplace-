@@ -79,7 +79,7 @@ export function RouteErrorFallback() {
           Hubo un problema al cargar esta página.
         </p>
         <a
-          href="/"
+          href="/wozmarketplace-/"
           className="inline-flex items-center justify-center bg-[#00C923] hover:bg-[#00b01e] text-white font-semibold px-6 py-2.5 rounded-full text-sm transition-colors"
         >
           Volver al inicio
