@@ -17,6 +17,7 @@ import {
 import { toast } from 'sonner';
 import { useProducts } from '@/app/context/ProductContext';
 import { safeGetJSON, safeSetJSON } from '@/app/utils/safeStorage';
+import { publicAsset } from '@/app/utils/publicAsset';
 import {
   CHECKLIST_LABELS,
   EnrichedCatalogDocument,
@@ -674,7 +675,7 @@ export const ImportedCatalogDrafts = () => {
                             {product.image_url ? (
                               <div className="flex items-center gap-3 pt-1">
                                 <img
-                                  src={product.image_url}
+                                  src={publicAsset(product.image_url)}
                                   alt={product.name}
                                   referrerPolicy="no-referrer"
                                   className="w-16 h-16 object-contain rounded-lg border border-slate-200 bg-white p-1"

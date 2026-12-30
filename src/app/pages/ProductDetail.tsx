@@ -36,6 +36,7 @@ import {
 import { useState, useEffect, useRef } from 'react';
 import { toast } from 'sonner';
 import { VerifiedBadge } from '@/app/components/VerifiedBadge';
+import { publicAsset } from '@/app/utils/publicAsset';
 
 interface Review {
   id: number;
@@ -440,7 +441,7 @@ const ProductDetail = () => {
                 }`}
               >
                 <img
-                  src={currentGalleryImage}
+                  src={publicAsset(currentGalleryImage)}
                   alt={`${product.name} - foto ${safeImageIndex + 1}`}
                   referrerPolicy="no-referrer"
                   className={`w-full h-full transition-opacity duration-200 ${
@@ -487,7 +488,7 @@ const ProductDetail = () => {
                     }`}
                   >
                     <img
-                      src={imgUrl}
+                      src={publicAsset(imgUrl)}
                       alt=""
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-contain"
@@ -731,7 +732,7 @@ const ProductDetail = () => {
               }`}
             >
               <img
-                src={currentGalleryImage}
+                src={publicAsset(currentGalleryImage)}
                 alt={`${product.name} - vista ${safeImageIndex + 1}`}
                 referrerPolicy="no-referrer"
                 className={`w-full h-full transition-opacity duration-200 ${
@@ -778,7 +779,7 @@ const ProductDetail = () => {
                     }`}
                   >
                     <img
-                      src={imgUrl}
+                      src={publicAsset(imgUrl)}
                       alt=""
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-contain"
@@ -1227,7 +1228,7 @@ const ProductDetail = () => {
                             className="w-20 h-20 rounded-lg overflow-hidden border border-gray-200 hover:border-blue-400 transition-colors bg-gray-50"
                           >
                             <img
-                              src={photo}
+                              src={publicAsset(photo)}
                               alt={`Foto de reseña de ${review.name}`}
                               className="w-full h-full object-cover"
                             />
@@ -1321,7 +1322,7 @@ const ProductDetail = () => {
                 {/* Compact Product Summary Box */}
                 <div className="flex items-center gap-3 p-3 rounded-xl border border-gray-200 bg-gray-50/60">
                   <img
-                    src={product.image}
+                    src={publicAsset(product.image)}
                     alt={product.name}
                     referrerPolicy="no-referrer"
                     className="w-12 h-12 rounded-lg object-cover bg-white border border-gray-200 shrink-0"
@@ -1470,7 +1471,7 @@ const ProductDetail = () => {
                 {/* Product Context */}
                 <div className="flex items-center gap-3 p-3 rounded-xl border border-gray-200 bg-gray-50/60">
                   <img
-                    src={product.image}
+                    src={publicAsset(product.image)}
                     alt={product.name}
                     referrerPolicy="no-referrer"
                     className="w-12 h-12 rounded-lg object-cover bg-white border border-gray-200 shrink-0"
@@ -1571,7 +1572,7 @@ const ProductDetail = () => {
                     <div className="flex flex-wrap gap-2 pt-1">
                       {reviewForm.photos.map((photo, index) => (
                         <div key={index} className="relative w-16 h-16 rounded-lg overflow-hidden border border-gray-200">
-                          <img src={photo} alt={`Adjunto ${index + 1}`} className="w-full h-full object-cover" />
+                          <img src={publicAsset(photo)} alt={`Adjunto ${index + 1}`} className="w-full h-full object-cover" />
                           <button
                             type="button"
                             onClick={() => handleRemoveReviewPhoto(index)}

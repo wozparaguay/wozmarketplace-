@@ -6,6 +6,7 @@ import { Star, ShoppingCart, MessageCircle, Heart } from 'lucide-react';
 import { useNavigate } from 'react-router';
 import { VerifiedBadge } from '@/app/components/VerifiedBadge';
 import { toast } from 'sonner';
+import { publicAsset } from '@/app/utils/publicAsset';
 
 
 interface ProductCardProps {
@@ -129,7 +130,7 @@ const ProductCard = ({ product, discounted = false, viewMode = 'grid' }: Product
           product.image.startsWith('/assets/products/') ? 'bg-white border border-gray-100 p-2' : 'bg-gray-50'
         }`}>
           <img
-            src={product.image}
+            src={publicAsset(product.image)}
             alt={product.name}
             referrerPolicy="no-referrer"
             className={`w-full h-full ${product.image.startsWith('/assets/products/') ? 'object-contain' : 'object-cover'}`}
@@ -207,7 +208,7 @@ const ProductCard = ({ product, discounted = false, viewMode = 'grid' }: Product
           product.image.startsWith('/assets/products/') ? 'bg-white border-b border-gray-100 p-4' : 'bg-gray-50'
         }`}>
           <img
-            src={product.image}
+            src={publicAsset(product.image)}
             alt={product.name}
             referrerPolicy="no-referrer"
             className={`w-full h-full ${product.image.startsWith('/assets/products/') ? 'object-contain' : 'object-cover'}`}

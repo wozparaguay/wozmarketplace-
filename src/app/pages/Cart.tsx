@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { CategoryNavBar } from '@/app/components/Header';
+import { publicAsset } from '@/app/utils/publicAsset';
 
 const Cart = () => {
   const {
@@ -117,7 +118,7 @@ const Cart = () => {
                 className="w-20 h-24 rounded-lg overflow-hidden bg-gray-50 shrink-0"
               >
                 <img
-                  src={item.image}
+                  src={publicAsset(item.image)}
                   alt={item.name}
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
@@ -243,7 +244,7 @@ const Cart = () => {
                         className="flex-shrink-0 w-24 h-28 rounded-xl overflow-hidden bg-gray-50"
                       >
                         <img
-                          src={item.image}
+                          src={publicAsset(item.image)}
                           alt={item.name}
                           referrerPolicy="no-referrer"
                           className="w-full h-full object-cover"

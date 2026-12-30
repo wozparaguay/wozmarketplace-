@@ -5,6 +5,7 @@ import { feature } from 'topojson-client';
 import type { Topology, GeometryCollection } from 'topojson-specification';
 import worldAtlasRaw from 'world-atlas/countries-110m.json';
 import { VerifiedBadge } from '@/app/components/VerifiedBadge';
+import { publicAsset } from '@/app/utils/publicAsset';
 
 type RegionId = 'all' | 'latam' | 'north' | 'europe' | 'global';
 
@@ -64,14 +65,14 @@ const ACTIVE_COUNTRY_REGIONS: Record<string, Exclude<RegionId, 'all'>> = {
 };
 
 const TOP_COUNTRIES: CountryMetric[] = [
-  { code: 'PY', flagSrc: '/assets/flags/py.svg', isoNum: '600', name: 'Paraguay', region: 'latam', registrationsPct: 28.4, clientsPct: 26.8, clientsLabel: '12.900 clientes', coords: [-57.63, -25.28], color: '#00C923' },
-  { code: 'BR', flagSrc: '/assets/flags/br.svg', isoNum: '076', name: 'Brasil', region: 'latam', registrationsPct: 16.6, clientsPct: 17.2, clientsLabel: '8.300 clientes', coords: [-46.63, -23.55], color: '#00C923' },
-  { code: 'US', flagSrc: '/assets/flags/us.svg', isoNum: '840', name: 'Estados Unidos', region: 'north', registrationsPct: 13.8, clientsPct: 14.5, clientsLabel: '7.000 clientes', coords: [-80.19, 25.76], color: '#2563EB' },
-  { code: 'AR', flagSrc: '/assets/flags/ar.svg', isoNum: '032', name: 'Argentina', region: 'latam', registrationsPct: 11.5, clientsPct: 11.2, clientsLabel: '5.400 clientes', coords: [-58.38, -34.6], color: '#00C923' },
-  { code: 'ES', flagSrc: '/assets/flags/es.svg', isoNum: '724', name: 'España', region: 'europe', registrationsPct: 9.2, clientsPct: 9.8, clientsLabel: '4.700 clientes', coords: [-3.7, 40.42], color: '#2563EB' },
-  { code: 'MX', flagSrc: '/assets/flags/mx.svg', isoNum: '484', name: 'México', region: 'north', registrationsPct: 7.4, clientsPct: 7.3, clientsLabel: '3.500 clientes', coords: [-99.13, 19.43], color: '#2563EB' },
-  { code: 'CL', flagSrc: '/assets/flags/cl.svg', isoNum: '152', name: 'Chile y Uruguay', region: 'latam', registrationsPct: 6.2, clientsPct: 6.4, clientsLabel: '3.100 clientes', coords: [-70.66, -33.45], color: '#00C923' },
-  { code: 'EU', flagSrc: '/assets/flags/eu.svg', isoNum: '276', name: 'Europa y Asia', region: 'global', registrationsPct: 6.9, clientsPct: 6.8, clientsLabel: '3.300 clientes', coords: [13.4, 52.52], color: '#64748B' },
+  { code: 'PY', flagSrc: publicAsset('/assets/flags/py.svg'), isoNum: '600', name: 'Paraguay', region: 'latam', registrationsPct: 28.4, clientsPct: 26.8, clientsLabel: '12.900 clientes', coords: [-57.63, -25.28], color: '#00C923' },
+  { code: 'BR', flagSrc: publicAsset('/assets/flags/br.svg'), isoNum: '076', name: 'Brasil', region: 'latam', registrationsPct: 16.6, clientsPct: 17.2, clientsLabel: '8.300 clientes', coords: [-46.63, -23.55], color: '#00C923' },
+  { code: 'US', flagSrc: publicAsset('/assets/flags/us.svg'), isoNum: '840', name: 'Estados Unidos', region: 'north', registrationsPct: 13.8, clientsPct: 14.5, clientsLabel: '7.000 clientes', coords: [-80.19, 25.76], color: '#2563EB' },
+  { code: 'AR', flagSrc: publicAsset('/assets/flags/ar.svg'), isoNum: '032', name: 'Argentina', region: 'latam', registrationsPct: 11.5, clientsPct: 11.2, clientsLabel: '5.400 clientes', coords: [-58.38, -34.6], color: '#00C923' },
+  { code: 'ES', flagSrc: publicAsset('/assets/flags/es.svg'), isoNum: '724', name: 'España', region: 'europe', registrationsPct: 9.2, clientsPct: 9.8, clientsLabel: '4.700 clientes', coords: [-3.7, 40.42], color: '#2563EB' },
+  { code: 'MX', flagSrc: publicAsset('/assets/flags/mx.svg'), isoNum: '484', name: 'México', region: 'north', registrationsPct: 7.4, clientsPct: 7.3, clientsLabel: '3.500 clientes', coords: [-99.13, 19.43], color: '#2563EB' },
+  { code: 'CL', flagSrc: publicAsset('/assets/flags/cl.svg'), isoNum: '152', name: 'Chile y Uruguay', region: 'latam', registrationsPct: 6.2, clientsPct: 6.4, clientsLabel: '3.100 clientes', coords: [-70.66, -33.45], color: '#00C923' },
+  { code: 'EU', flagSrc: publicAsset('/assets/flags/eu.svg'), isoNum: '276', name: 'Europa y Asia', region: 'global', registrationsPct: 6.9, clientsPct: 6.8, clientsLabel: '3.300 clientes', coords: [13.4, 52.52], color: '#64748B' },
 ];
 
 const REGION_SUMMARY: {

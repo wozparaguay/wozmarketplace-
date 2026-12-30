@@ -30,6 +30,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { VerifiedBadge } from '@/app/components/VerifiedBadge';
+import { publicAsset } from '@/app/utils/publicAsset';
 
 const ValidatedField = ({ children, isValid }: { children: React.ReactNode; isValid: boolean }) => (
   <div className="relative">
@@ -388,7 +389,7 @@ export default function Checkout() {
               {items.map((item) => (
                 <div key={item.id} className="flex items-center gap-3">
                   <img
-                    src={item.image}
+                    src={publicAsset(item.image)}
                     alt={item.name}
                     referrerPolicy="no-referrer"
                     className="w-12 h-14 object-cover rounded-lg bg-gray-50 border border-gray-100 shrink-0"
@@ -498,7 +499,7 @@ export default function Checkout() {
         {items.map((item) => (
           <div key={item.id} className="flex items-center gap-4 py-4">
             <img
-              src={item.image}
+              src={publicAsset(item.image)}
               alt={item.name}
               referrerPolicy="no-referrer"
               className="w-16 h-20 md:w-20 md:h-24 object-cover rounded-xl bg-gray-50 shrink-0"

@@ -1,14 +1,15 @@
 import { ProductReview } from '@/app/context/CartContext';
+import { publicAsset } from '@/app/utils/publicAsset';
 
 // Realistic customer review photos (unboxing + product angles)
-const P_IPHONE = '/assets/reviews/iphone-desk.jpg';
-const P_IPAD = '/assets/reviews/ipad-desk.jpg';
-const P_TABLET = '/assets/reviews/tablet-unbox.jpg';
-const P_AUDIO = '/assets/reviews/audio-unbox.jpg';
-const P_HOME = '/assets/reviews/home-gadget.jpg';
+const P_IPHONE = publicAsset('/assets/reviews/iphone-desk.jpg');
+const P_IPAD = publicAsset('/assets/reviews/ipad-desk.jpg');
+const P_TABLET = publicAsset('/assets/reviews/tablet-unbox.jpg');
+const P_AUDIO = publicAsset('/assets/reviews/audio-unbox.jpg');
+const P_HOME = publicAsset('/assets/reviews/home-gadget.jpg');
 
 const img = (skuNum: number, n: number) =>
-  `/assets/products/woz-${String(skuNum).padStart(3, '0')}-${n}.jpg`;
+  publicAsset(`/assets/products/woz-${String(skuNum).padStart(3, '0')}-${n}.jpg`);
 
 export const WOZ_REVIEWS_BY_SKU: Record<number, ProductReview[]> = {
   // ===== 16 iPHONES (1..16) =====

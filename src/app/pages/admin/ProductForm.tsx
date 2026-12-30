@@ -11,6 +11,7 @@ import { ProductVideo } from '@/app/context/CartContext';
 import { VideoThumbnailPicker } from '@/app/components/VideoThumbnailPicker';
 import { Package, Save, Upload, Plus, AlertCircle, ArrowLeft, Tag, Image as ImageIcon, Truck, CreditCard, ChevronRight, ChevronLeft, Check, Video } from 'lucide-react';
 import { toast } from 'sonner';
+import { publicAsset } from '@/app/utils/publicAsset';
 
 const ProductForm = () => {
   const { user, isAdmin } = useAuth();
@@ -650,7 +651,7 @@ const ProductForm = () => {
                 {formData.image && (
                   <div className="mt-6 border rounded-xl p-2 bg-gray-50 inline-block relative">
                     <img
-                      src={formData.image}
+                      src={publicAsset(formData.image)}
                       alt="Preview"
                       className="w-48 h-48 object-contain rounded-lg bg-white"
                     />

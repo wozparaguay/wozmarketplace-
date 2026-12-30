@@ -27,6 +27,7 @@ import { useAuth } from '@/app/context/AuthContext';
 import { useAuctions, formatUsd } from '@/app/context/AuctionsContext';
 import { AdminSidebar } from '@/app/pages/admin/AdminSidebar';
 import { AuctionCountdown } from '@/app/components/auctions/AuctionCountdown';
+import { publicAsset } from '@/app/utils/publicAsset';
 import type {
   AdminAuditLog,
   Auction,
@@ -561,7 +562,7 @@ const AdminAuctionsManager = () => {
                       >
                         <div className="flex items-start gap-3.5 min-w-0 flex-1">
                           <img
-                            src={auction.images[0] || '/assets/products/woz-001-1.jpg'}
+                            src={publicAsset(auction.images[0] || '/assets/products/woz-001-1.jpg')}
                             alt={auction.title}
                             className="w-16 h-16 object-contain rounded-lg border border-gray-100 p-1 shrink-0 bg-white"
                           />
@@ -1492,7 +1493,7 @@ const AdminAuctionsManager = () => {
                       key={`${img.slice(0, 30)}-${i}`}
                       className="relative w-16 h-16 rounded-lg border border-gray-200 p-1 bg-white"
                     >
-                      <img src={img} alt="" className="w-full h-full object-contain" />
+                      <img src={publicAsset(img)} alt="" className="w-full h-full object-contain" />
                       {formImages.length > 1 && (
                         <button
                           type="button"

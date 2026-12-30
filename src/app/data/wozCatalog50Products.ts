@@ -1,5 +1,6 @@
 import { Product, ProductVideo } from '@/app/context/CartContext';
 import { WOZ_REVIEWS_BY_SKU } from './wozCatalog50Reviews';
+import { publicAsset } from '@/app/utils/publicAsset';
 
 interface CatalogSeed {
   skuNum: number;
@@ -28,7 +29,9 @@ interface CatalogSeed {
 
 const buildGallery = (skuNum: number, count: 3 | 4): string[] => {
   const padded = String(skuNum).padStart(3, '0');
-  return Array.from({ length: count }, (_, idx) => `/assets/products/woz-${padded}-${idx + 1}.jpg`);
+  return Array.from({ length: count }, (_, idx) =>
+    publicAsset(`/assets/products/woz-${padded}-${idx + 1}.jpg`),
+  );
 };
 
 const SEEDS: CatalogSeed[] = [
