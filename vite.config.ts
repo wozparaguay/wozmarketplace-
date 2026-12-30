@@ -5,6 +5,7 @@ import react from '@vitejs/plugin-react'
 
 
 export default defineConfig({
+  base: '/wozmarketplace-/',
   plugins: [
     react(),
     tailwindcss(),

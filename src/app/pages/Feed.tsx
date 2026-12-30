@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { Link } from 'react-router';
 import { Instagram, Building2, Package, CreditCard, Gamepad2, Blocks, LineChart, Car, Cloud, ShieldCheck, BookOpen, Tv, Coffee, Music, Store, Wallet, Truck, UserCircle, LifeBuoy, Globe, Clock, PenTool, Plane, Check, ChevronLeft, ChevronRight, Menu, X } from 'lucide-react';
 
 // CDN Links for optimized loading and reduced bundle size
@@ -625,20 +626,20 @@ function TestimonialsCarousel() {
             </div>
           </div>
 
-          <a 
-            href="/login"
+          <Link
+            to="/login"
             className="hidden md:inline-flex items-center justify-center bg-[#00D100] text-white px-8 py-3.5 rounded-full font-medium hover:bg-[#00b300] transition-colors shrink-0 whitespace-nowrap"
           >
             Probar demo
-          </a>
+          </Link>
         </motion.div>
 
-        <a 
-          href="/login"
+        <Link
+          to="/login"
           className="md:hidden bg-[#00D100] text-white px-10 py-3.5 rounded-full font-normal hover:bg-[#00b300] transition-colors max-w-sm w-full text-center"
         >
           Probar demo
-        </a>
+        </Link>
       </div>
 
       {/* Divisoria Importante antes de FAQ */}
@@ -818,16 +819,16 @@ export default function Feed() {
             <a href="#testimonios" className="hover:text-[#080B14] transition-colors whitespace-nowrap shrink-0">Testimonios</a>
             <a href="#faq" className="hover:text-[#080B14] transition-colors whitespace-nowrap shrink-0">Preguntas</a>
             <a href="#pricing" className="hover:text-[#080B14] transition-colors whitespace-nowrap shrink-0">Precios</a>
-            <a href="/store" className="hover:text-[#080B14] transition-colors whitespace-nowrap shrink-0">Tienda</a>
+            <Link to="/store" className="hover:text-[#080B14] transition-colors whitespace-nowrap shrink-0">Tienda</Link>
           </nav>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            <a
-              href="/login"
+            <Link
+              to="/login"
               className="inline-flex items-center justify-center bg-[#00C923] hover:bg-[#00b01e] text-white text-[13.5px] lg:text-[14.5px] font-semibold px-4 sm:px-5 lg:px-6 py-2 lg:py-2.5 rounded-full transition-colors shrink-0 whitespace-nowrap"
             >
               Probar demo
-            </a>
+            </Link>
             <button
               type="button"
               onClick={() => setMobileNavOpen((prev) => !prev)}
@@ -919,12 +920,12 @@ export default function Feed() {
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
-              <a
-                href="/login"
+              <Link
+                to="/login"
                 className="inline-flex items-center justify-center bg-[#00C923] hover:bg-[#00b01e] text-white font-semibold py-3.5 px-7 rounded-full text-[15px] transition-colors whitespace-nowrap shrink-0"
               >
                 Probar demo
-              </a>
+              </Link>
               <a
                 href="#pricing"
                 className="inline-flex items-center justify-center bg-white border border-gray-300 hover:border-gray-400 text-[#080B14] font-semibold py-3.5 px-7 rounded-full text-[15px] transition-colors whitespace-nowrap shrink-0"
@@ -2683,12 +2684,12 @@ export default function Feed() {
                   </p>
                 </div>
 
-                <a
-                  href="/comprar-tienda"
+                <Link
+                  to="/comprar-tienda"
                   className="inline-flex items-center justify-center bg-[#00C923] hover:bg-[#00b01e] text-white text-center py-4 px-8 rounded-xl font-bold text-base sm:text-lg transition-transform hover:scale-[1.01] active:scale-[0.99] shadow-lg shrink-0"
                 >
                   Obtener mi tienda por 499 USD
-                </a>
+                </Link>
               </div>
 
               {/* Accepted Payment Methods */}
